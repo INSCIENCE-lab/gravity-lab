@@ -1,7 +1,7 @@
 import {mountExperimentPreviews} from './experiment-previews.js?v=jump-planets';
 import {orbitVelocityHelp} from './orbit-velocity-help.js';
 import {dayWord, scientificNumber, journalLabel, unitLabel} from './uk-display.js?v=editorial1';
-import {mountTransfer} from './transfer-lab.js?v=vectors1';
+import {mountTransfer} from './transfer-lab.js?v=layout3';
 import {transferText} from './transfer-text.js?v=energy';
 import {mountSatellite} from './satellite-lab.js?v=vectors1';
 import {mountProjectile} from './projectile.js?v=vectors1';

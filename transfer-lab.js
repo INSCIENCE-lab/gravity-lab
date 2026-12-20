@@ -173,7 +173,10 @@ export function mountTransfer(host, {language, onRecord, onJournal}) {
   circle(ctx,width*.26,height*.22,2.5,EARTH,true);
   circle(ctx,width*.69,height*.22,2.5,ROUTE,true);
   const energyChange=(speeds[1]**2-speeds[0]**2)/2;
-  el('assist-result').textContent=`${t('before')} ${format(speeds[0])} ${t('kms')}  →  ${t('after')} ${format(speeds[1])} ${t('kms')}. ${t('bend')} ${format(data.turn/RAD,1)}°. ${t('flybyEnergy')} ${energyChange>1e-10?'+':''}${format(Math.abs(energyChange)<1e-10?0:energyChange)} ${t('mjkg')}.`;
+  el('before-result').textContent=format(speeds[0])+' '+t('kms');
+  el('after-result').textContent=format(speeds[1])+' '+t('kms');
+  el('bend-result').textContent=format(data.turn/RAD,1)+'°';
+  el('flybyEnergy-result').textContent=(energyChange>1e-10?'+':'')+format(Math.abs(energyChange)<1e-10?0:energyChange)+' '+t('mjkg');
  }
  function updateTime() {
   el('timeline').value = state.fraction;
@@ -255,7 +258,7 @@ export function mountTransfer(host, {language, onRecord, onJournal}) {
    <section aria-labelledby="transfer-assist-heading" class="transfer-theory">
     <h3 id="transfer-assist-heading">${t('assist')}</h3>
     <div class="transfer-layout">
-     <div><canvas class="transfer-map" id="transfer-flyby-map" role="img" aria-label="${t('assist')}"></canvas><p id="transfer-assist-result"></p></div>
+     <div><canvas class="transfer-map" id="transfer-flyby-map" role="img" aria-label="${t('assist')}"></canvas></div>
      <div class="transfer-controls">
       ${select('body','body',options(Object.keys(assistBodies),bodyName))}
       ${range('altitude','altitude',300,100000,100)}
@@ -264,6 +267,9 @@ export function mountTransfer(host, {language, onRecord, onJournal}) {
       ${select('frame','frame',`<option value="sun">${t('sunFrame')}</option><option value="planet">${t('planetFrame')}</option>`)}
      </div>
     </div>
+    <dl id="transfer-assist-result">
+     ${['before','after','bend','flybyEnergy'].map(key=>`<div><dt>${t(key)}</dt><dd id="transfer-${key}-result"></dd></div>`).join('')}
+    </dl>
     <p>${t('assistHelp')}</p>
    </section>
    <section id="transferTheory" class="transfer-theory">
