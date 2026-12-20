@@ -1,3 +1,4 @@
+import {cosmicPreview} from './cosmic-image.js?v=1';
 import {drawPlanetIllustration} from './planet-illustrations.js?v=1';
 import {Binary, Schwarzschild, clock, clockBodies, earth, jump, planets, rg, sampleRay, stepSurfaceFall, traceRay} from './physics.js?v=fullaudit2';
 import {flight, stateAt} from './projectile-physics.js';
@@ -236,6 +237,7 @@ const previews={
  pn:[()=>binaryPreview(true),'#251d40',6.2,.53],
  schwarzschild:[schwarzschildPreview,'#2a203c',6.1,.31],
  lens:[lensPreview,'#202945',4.8,.33],
+ cosmic:[cosmicPreview,'#111c32',8,.05],
  clocks:[clocksPreview,'#27203e',5.6,.54],
 };
 

@@ -169,6 +169,6 @@ is the photon wave covector and u|è il covettore d’onda del fotone e u|es el 
 07 · Moving bodies change the geometry|07 · I corpi in moto modificano la geometria|07 · Los cuerpos en movimiento modifican la geometría
 08 · Static geometry, moving test body|08 · Geometria statica, corpo di prova in moto|08 · Geometría estática, cuerpo de prueba en movimiento
 09 · Spatial curve and light ray|09 · Curva spaziale e raggio luminoso|09 · Curva espacial y rayo de luz
-10 · Geometry and time are two different measurements|10 · Geometria e tempo sono due misure distinte|10 · La geometría y el tiempo son dos magnitudes distintas
+11 · Geometry and time are two different measurements|11 · Geometria e tempo sono due misure distinte|11 · La geometría y el tiempo son dos magnitudes distintas
 How do you reach another planet?|Come si raggiunge un altro pianeta?|¿Cómo se llega a otro planeta?
 Launch windows, Hohmann transfers and gravity assists|Finestre di lancio, trasferimenti di Hohmann e fionde gravitazionali|Ventanas de lanzamiento, transferencias de Hohmann y asistencias gravitatorias`;
