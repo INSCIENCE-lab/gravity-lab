@@ -71,7 +71,7 @@ export function mountTransfer(host, {language, onRecord, onJournal}) {
   const ctx = canvas.getContext('2d');
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.clearRect(0, 0, width, height);
-  ctx.font = '12px sans-serif';
+  ctx.font = '14px sans-serif';
   return {ctx, width, height};
  }
  function path(ctx, points, color, width = 1) {
@@ -323,10 +323,12 @@ export function mountTransfer(host, {language, onRecord, onJournal}) {
   }
   refresh(false);
   refreshAssist();
+  resize.disconnect();
+  host.querySelectorAll('canvas').forEach(canvas=>resize.observe(canvas));
  }
  const resize = new ResizeObserver(()=>{drawTransfer();drawAssist();});
  preset('hohmann');
  render(language);
- resize.observe(host);
+
  return {setLanguage:render,pause,destroy(){pause();resize.disconnect();host.replaceChildren();}};
 }

@@ -1,9 +1,9 @@
 import {atmosphericDensity,circularSpeed,initialOptions,orbitFrame,orbitalReadout,referenceEllipse,simulateSatellite} from './satellite-physics.js?v=editorial1';
-import {createOrbitView,defaultCamera} from './satellite-view.js?v=editorial1';
+import {createOrbitView,defaultCamera} from './satellite-view.js?v=frame3';
 import {densityText,satelliteTheory} from './satellite-theory.js?v=editorial1';
 
 const words={
- uk:['Початкові умови','Висота на старті, км','Дотична швидкість, км/с','Маса, кг','Площа перерізу, м²','Нахил орбіти i, °','Довгота висхідного вузла Ω, °',
+ uk:['Налаштуй дослід','Висота на старті, км','Дотична швидкість, км/с','Маса, кг','Площа перерізу, м²','Нахил орбіти i, °','Довгота висхідного вузла Ω, °',
  'Модель середовища','Стандартна атмосфера 1976','Вакуум','Встановити колову швидкість','Час симуляції, хв','Почати рух','Пауза','На початок','Масштаб кадру','Повернути вигляд','Записати результат','Журнал',
  'Початкова орбіта у вакуумі','Майже колова','Еліптична','Еліпс із перигеєм нижче 100 км','Незамкнена','Результат прогону','Зв’язана траєкторія після 6 годин','Спуск до 100 км','Траєкторія втечі','Поточна висота, км','Поточна швидкість, км/с','Поточний перигей, км','Поточний апогей, км','Колова швидкість на старті, км/с','Густина, кг/м³','Зміна висоти перигею, км','Північ','Екватор Землі — пунктир','Супутник продовжує рух поза кадром','Перетягуй Землю, щоб повернути камеру. Сіра лінія — розрахована траєкторія, жовта — вже пройдена ділянка. Масштаб кадру можна змінювати вручну.'],
  en:['Initial conditions','Initial altitude, km','Tangential speed, km/s','Mass, kg','Cross-sectional area, m²','Inclination i, °','Longitude of ascending node Ω, °',
@@ -134,7 +134,11 @@ export function mountSatellite(root,{language,query,onRecord,onJournal,onChange}
  }
  function draw(){
   const index=Math.min(run.points.length-1,Math.floor(position/4));
-  const sample=position>=run.time?run.points.at(-1):run.points[index];
+  const a=run.points[index],b=run.points[index+1];
+  // Interpolate between integration samples, including a partial final step.
+  const sample=b&&position<run.time
+   ? {time:position,state:a.state.map((v,i)=>v+(b.state[i]-v)*(position-a.time)/(b.time-a.time))}
+   : run.points.at(-1);
   const active=preview.filter(p=>p.time<=sample.time).map(p=>p.state);
   active.push(sample.state);
   viewer.draw({camera,frame:frame3d,reference,preview:preview.map(p=>p.state),active,state:sample.state,axis:t.axis,eq:t.eq,clipLabel:t.clipLabel,unbound:run.outcome==='unbound'});

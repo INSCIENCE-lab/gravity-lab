@@ -70,6 +70,10 @@ export function createOrbitView(canvas,refresh){
  }
 
  function draw({camera,frame,preview,active,reference,state,axis,eq,clipLabel,unbound}){
+  const width=canvas.clientWidth||W;
+  const pixels=Math.round(width*Math.min(2,window.devicePixelRatio||1));
+  if(canvas.width!==pixels){canvas.width=pixels;canvas.height=Math.round(pixels*H/W);}
+  c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
   const basis=cameraBasis(camera.yaw,camera.pitch);
   const track=preview.map(frame),visited=active.map(frame),ellipse=reference.map(frame);
   const {px,project}=frameProjection(basis,camera.fit&&ellipse.length?track.concat(ellipse):[],camera.zoom);
@@ -121,13 +125,16 @@ export function createOrbitView(canvas,refresh){
   path(ellipse,true,'#72849d',1,[3,4]);
   path(track,true,'#93b2ceaa',1.45);path(visited,true,'#dee945',2.4);
   if(projected[2]>=0)dotProbe();
-  const pos=project(spin[1]);c.fillStyle='#b2cde3';c.font='15px system-ui,sans-serif';
-  c.fillText(axis,pos[0]+7,pos[1]-4);
-  c.fillText(eq,18,29);
-  if(outside&&unbound){c.fillStyle='#d9e66a';c.fillText(clipLabel,18,H-20);}
+  const pos=project(spin[1]);c.fillStyle='#b2cde3';const font=Math.max(15,Math.min(31,13*W/width));
+  c.font=font+'px system-ui,sans-serif';
+  if(pos[1]>2.5*font&&pos[0]>0&&pos[0]<W)c.fillText(axis,Math.min(pos[0]+7,W-c.measureText(axis).width-10),pos[1]-4);
+  c.fillText(eq,18,font+8,W-36);
+  if(outside&&unbound){c.fillStyle='#d9e66a';c.fillText(clipLabel,18,H-20,W-36);}
   return outside;
  }
  let closed=false;
  loadTexture().then(value=>{if(!closed){texture=value;refresh();}});
- return {draw,close(){closed=true;}};
+ const observer=new ResizeObserver(()=>{if(!closed)refresh();});
+ observer.observe(canvas);
+ return {draw,close(){closed=true;observer.disconnect();}};
 }
