@@ -1,14 +1,14 @@
 import {ukrainianText} from './uk-display.js';
 import {renderMathText,updateMathElement} from './assets/math.js?v=audit2';
-import {englishPhrases} from './romance-source.js?v=explanations2';
-import {rows as basics} from './romance-theory.js?v=explanations2';
-import {rows as relativity} from './romance-relativity.js?v=editorial1';
+import {englishPhrases} from './romance-source.js?v=vectors1';
+import {rows as basics} from './romance-theory.js?v=vectors1';
+import {rows as relativity} from './romance-relativity.js?v=vectors1';
 import {rows as clocks} from './romance-clocks.js?v=fullaudit2';
 import {rows as ui} from './romance-ui.js?v=fullaudit2';
-import {rows as extra} from './romance-extra.js?v=explanations2';
-import {rows as runtime} from './romance-runtime.js?v=fullaudit2';
+import {rows as extra} from './romance-extra.js?v=vectors1';
+import {rows as runtime} from './romance-runtime.js?v=vectors1';
 import {rows as notes} from './romance-notes.js?v=palette2';
-import {phrases as runtimePhrases} from './romance-runtime-source.js?v=fullaudit2';
+import {phrases as runtimePhrases} from './romance-runtime-source.js?v=vectors1';
 import {phrases as notesPhrases} from './romance-notes-source.js?v=palette2';
 const supported=['uk','en','it','es'];
 let saved;try{saved=localStorage.getItem('gravity-language')||localStorage.getItem('inscience-language')}catch{}

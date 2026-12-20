@@ -272,12 +272,12 @@ export function mountTransfer(host, {language, onRecord, onJournal}) {
     <h4>${t('calcTitle')}</h4>
     <ol>
      <li>${t('calcEnergy')} <span class="transfer-formula">ε = v²/2 − μ☉/r = −μ☉/(2a) &nbsp; · &nbsp; v² = μ☉(2/r − 1/a)</span></li>
-     <li>${t('calcShape')} <span class="transfer-formula">h = |r × v| &nbsp; · &nbsp; e = √(1 + 2εh²/μ☉²)</span></li>
+     <li>${t('calcShape')} <span class="transfer-formula">h = |r⃗ × v⃗| &nbsp; · &nbsp; e = √(1 + 2εh²/μ☉²)</span></li>
      <li>${t('calcTime')} <span class="transfer-formula">M(t) = M₀ + √(μ☉/a³) t &nbsp; · &nbsp; M = E − e sin E</span></li>
      <li>${t('calcHohmann')} <span class="transfer-formula">a = (r₁ + r₂)/2 &nbsp; · &nbsp; t = π√(a³/μ☉)</span></li>
     </ol>
     <h4>${t('energyTitle')}</h4><p>${t('energyTheory')}</p>
-    <span class="transfer-formula">v∞ = |v − v⊕| &nbsp; · &nbsp; v<sub>c</sub>² = μ⊕/r<sub>p</sub> &nbsp; · &nbsp; Δv = √(2v<sub>c</sub>² + v∞²) − v<sub>c</sub></span>
+    <span class="transfer-formula">v∞ = |v⃗ − v⃗_{⊕}| &nbsp; · &nbsp; v<sub>c</sub>² = μ⊕/r<sub>p</sub> &nbsp; · &nbsp; Δv = √(2v<sub>c</sub>² + v∞²) − v<sub>c</sub></span>
     <span class="transfer-formula">W/m = (v∞² + v<sub>c</sub>²)/2 &nbsp; · &nbsp; W = m × (W/m)</span>
     <p>${t('energyLimits')}</p>
     <h4>${t('assist')}</h4><p>${t('assistTheory')}</p><p>${t('assistCalc')}</p>

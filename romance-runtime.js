@@ -98,7 +98,7 @@ export const rows=`0|Come leggere questo esperimento|Cómo interpretar este expe
 104|Forza gravitazionale F|Fuerza gravitatoria F
 105|Forza di sostegno N|Fuerza de apoyo N
 106|Spostamento del centro di massa|Desplazamiento del centro de masas
-107|Forza F₁ = F₂|Fuerza F₁ = F₂
+107|Moduli delle forze F₁ = F₂|Módulos de las fuerzas F₁ = F₂
 108|Separazione tra i centri|Separación entre centros
 109|Velocità relativa|Velocidad relativa
 110|Residuo energetico|Residuo energético
