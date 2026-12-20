@@ -21,7 +21,10 @@ export class Scene {
  reset(){this.yaw=-.35;this.pitch=.65;this.zoom=1;this.redraw();}
  clear(extent=1.8){const c=this.ctx;c.clearRect(0,0,this.W,this.H);c.fillStyle='#080e1c';c.fillRect(0,0,this.W,this.H);for(const [x,y,r] of this.stars){c.fillStyle='#788ba633';c.beginPath();c.arc(Math.abs(x)*this.W,Math.abs(y)*this.H,r,0,Math.PI*2);c.fill();}this.S=Math.min(this.W*.36,this.H*.37)/extent*this.zoom;this.cx=this.W*.5;this.cy=this.H*.53;}
  project(v){const [x,y,z]=v,a=x*Math.cos(this.yaw)-y*Math.sin(this.yaw),b=x*Math.sin(this.yaw)+y*Math.cos(this.yaw);return[this.cx+a*this.S,this.cy+(b*Math.sin(this.pitch)-z*Math.cos(this.pitch))*this.S,b*Math.cos(this.pitch)+z*Math.sin(this.pitch)];}
- text(text,x,y,color='#839ab3',size=10,align='left'){const c=this.ctx;c.fillStyle=color;c.font=`${Math.max(size,this.W>=560?13:11)}px NAMU, sans-serif`;c.textAlign=align;c.fillText(translate(text),x,y);}
+ text(text,x,y,color='#839ab3',size=10,align='left'){const c=this.ctx;c.fillStyle=color;c.font=`${Math.max(size,this.W>=640?16:14)}px NAMU, sans-serif`;c.textAlign=align;const label=translate(text), width=c.measureText(label).width;
+ const offset=align==='center'?width/2:align==='right'?width:0;
+ if(x>=0&&x<=this.W)x=Math.max(4+offset,Math.min(x,this.W-width+offset-4));
+ c.fillText(label,x,y,this.W-8);}
  label(text,p,color='#839ab3',dy=-15){const q=this.project(p);this.text(text,q[0]+10,q[1]+dy,color,10);}
  line(a,b,color='#334763',width=1,dashed=false){const c=this.ctx,A=this.project(a),B=this.project(b);c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dashed?[3,5]:[]);c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.stroke();c.setLineDash([]);}
  path(points,color='#BDC71E',width=1.5){if(points.length<2)return;const c=this.ctx;c.strokeStyle=color;c.lineWidth=width;c.beginPath();for(let i=0;i<points.length;i++){const p=this.project(points[i]);if(i===0)c.moveTo(p[0],p[1]);else c.lineTo(p[0],p[1]);}c.stroke();}
@@ -49,10 +52,10 @@ export class Scene {
   const c=this.ctx;
   const results=planets.map(planet=>jump(planet,p.mass,p.earthHeight));
   const maxH=Math.max(...results.map(result=>result.height_m),Number.EPSILON);
-  const columns=this.W<540?4:8;
+  const columns=this.W<760?4:8;
   const rows=Math.ceil(planets.length/columns);
   const step=(this.W-24)/columns;
-  const rowHeight=(this.H-42)/rows;
+  const rowHeight=(this.H-58)/rows;
   // A common visual diameter keeps the jump heights comparable across planets.
   const radius=Math.max(10,Math.min(31,step*.27,rowHeight*.14));
   const baseOffset=rowHeight-2*radius-25;
@@ -80,8 +83,8 @@ export class Scene {
    this.text(planet[lang],x,cy+radius+16,planet.color,step<68?10:12,'center');
    this.text(result.height_m.toFixed(2)+' m',x,peakY-22,'#a9bacd',step<68?9:10,'center');
   }
-  this.text(lang==='uk'?'Однакові v₀ та шкала висоти.':'Same v₀ and height scale.',18,this.H-24,'#778fa6',9);
-  this.text(lang==='uk'?'Атмосфери не враховано.':'No atmospheric effects.',18,this.H-10,'#778fa6',9);
+  this.text(lang==='uk'?'Однакові v₀ та шкала висоти.':'Same v₀ and height scale.',18,this.H-28,'#a4bad1',9);
+  this.text(lang==='uk'?'Атмосфери не враховано.':'No atmospheric effects.',18,this.H-9,'#a4bad1',9);
  }
  drawClocks(rows,elapsed,lang){this.clear(2);const c=this.ctx,width=this.W/rows.length,cy=this.H*.43,r=Math.min(43,width*.32);for(let i=0;i<rows.length;i++){const row=rows[i],x=width*(i+.5);c.strokeStyle=row.valid?'#557276':'#593d3c';c.lineWidth=1;c.beginPath();c.arc(x,cy,r,0,Math.PI*2);c.stroke();for(let a=0;a<12;a++){const angle=a*Math.PI/6;c.strokeStyle='#385068';c.beginPath();c.moveTo(x+Math.sin(angle)*(r-4),cy-Math.cos(angle)*(r-4));c.lineTo(x+Math.sin(angle)*r,cy-Math.cos(angle)*r);c.stroke();}if(row.valid){const a=elapsed*row.rate*2*Math.PI/10;c.strokeStyle='#E2E7AE';c.lineWidth=2;c.beginPath();c.moveTo(x,cy);c.lineTo(x+Math.sin(a)*(r-8),cy-Math.cos(a)*(r-8));c.stroke();c.fillStyle='#E2E7AE';c.beginPath();c.arc(x,cy,3,0,Math.PI*2);c.fill();}else this.text('—',x,cy+6,'#b88674',20,'center');this.text(row.label,x,cy+r+27,row.color,Math.min(11,width/9),'center');this.text(row.valid?row.rate.toFixed(6):lang==='uk'?'Недоступно':'Unavailable',x,cy+r+47,'#7f98af',10,'center');}this.text(lang==='uk'?'Оберт стрілки: 10 с у демонстрації; фізичні значення в таблиці.':'Dial turn: 10 s in the animation; physical values in the table.',18,this.H-40,'#778fa6',9);}
  drawWorldline(points,lengthScale,timeScale,lang,axis='x'){this.clear(2);const c=this.ctx,L=65,R=this.W-30,T=40,B=this.H-55,ts=points.map(p=>p.t*timeScale),xs=points.map(p=>p.x*lengthScale),tmax=Math.max(1e-30,...ts),xmin=Math.min(0,...xs),xmax=Math.max(0,...xs),range=Math.max(1e-30,xmax-xmin);const X=x=>L+(x-xmin)/range*(R-L),Y=t=>B-t/tmax*(B-T);c.strokeStyle='#3b516a';c.beginPath();c.moveTo(L,T);c.lineTo(L,B);c.lineTo(R,B);c.stroke();c.strokeStyle='#BDC71E';c.lineWidth=1.8;c.beginPath();points.forEach((p,i)=>{const x=X(xs[i]),y=Y(ts[i]);if(i)c.lineTo(x,y);else c.moveTo(x,y);});c.stroke();if(points.length){c.fillStyle='#BDC71E';c.beginPath();c.arc(X(xs.at(-1)),Y(ts.at(-1)),4,0,2*Math.PI);c.fill();}
