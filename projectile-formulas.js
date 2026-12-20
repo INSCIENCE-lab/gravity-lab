@@ -8,7 +8,7 @@ export const theoryEquations = [
  [String.raw`t=\frac{x}{v_0\cos\alpha}`,String.raw`y(x)=h_0+x\tan\alpha-\frac{gx^2}{2v_0^2\cos^2\alpha}`,String.raw`\cos\alpha\ne0`],
  [String.raw`0=v_0\sin\alpha-gt_{\uparrow}`,String.raw`t_{\uparrow}=\frac{v_0\sin\alpha}{g}`,String.raw`H=h_0+\frac{v_0^2\sin^2\alpha}{2g}`],
  [String.raw`0=h_0+v_{0y}T-\frac{gT^2}{2}`,String.raw`T=\frac{v_{0y}+\sqrt{v_{0y}^2+2gh_0}}{g}`,String.raw`L=v_{0x}T`,String.raw`v_y(T)=-\sqrt{v_{0y}^2+2gh_0}`,String.raw`v(T)=\sqrt{v_0^2+2gh_0}`],
- [String.raw`h_0=0:\quad T=\frac{2v_0\sin\alpha}{g}`,String.raw`L=\frac{v_0^2\sin(2\alpha)}{g}`,String.raw`L_{\max}=\frac{v_0^2}{g},\quad\alpha_*=45^\circ`,String.raw`h_0\ge0:\quad\alpha_*=\arctan\frac{v_0}{\sqrt{v_0^2+2gh_0}}`],
+ [String.raw`h_0=0:\quad T=\frac{2v_0\sin\alpha}{g}`,String.raw`L=\frac{v_0^2\sin(2\alpha)}{g}`,String.raw`L_{\mathrm{max}}=\frac{v_0^2}{g},\quad\alpha_*=45^\circ`,String.raw`h_0\ge0:\quad\alpha_*=\arctan\frac{v_0}{\sqrt{v_0^2+2gh_0}}`],
  [String.raw`K(t)=\frac{mv^2(t)}2,\quad U(t)=mgy(t)`,String.raw`E_0=\frac{mv_0^2}2+mgh_0`,String.raw`K(t)+U(t)=E_0`,String.raw`v^2(t)=v_0^2+2g\bigl[h_0-y(t)\bigr]`],
  [],
  [String.raw`h_0,H,L\ll R_{\oplus}`,String.raw`R_{\oplus}\approx6.37\times10^6\,\mathrm m`]

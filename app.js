@@ -4,7 +4,7 @@ import {dayWord, scientificNumber, journalLabel, unitLabel} from './uk-display.j
 import {mountTransfer} from './transfer-lab.js?v=layout3';
 import {transferText} from './transfer-text.js?v=energy';
 import {mountSatellite} from './satellite-lab.js?v=vectors1';
-import {mountProjectile} from './projectile.js?v=vectors1';
+import {mountProjectile} from './projectile.js?v=models1';
 import {translate,getLanguage,getLocale,setLanguage,localizeDOM,initLocalization} from './locales.js?v=vectors1';
 import {binaryGridReference} from './binary-grid.js?v=palette2';
 import {geometryLearning} from './geometry-learning.js?v=transfer';
