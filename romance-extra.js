@@ -4,7 +4,7 @@ horizon|orizzonte|horizonte
 day|giorno|día
 days|giorni|días
 MEASURE · COMPARE · EXPLAIN|MISURA · CONFRONTA · SPIEGA|MIDE · COMPARA · EXPLICA
-Supported: N = F, a_net = 0. Free fall: N = 0, a = g.|Appoggiato: N = F, a_net = 0. Caduta libera: N = 0, a = g.|Apoyado: N = F, a_net = 0. Caída libre: N = 0, a = g.
+Upward is positive. Supported: N = F, a = 0. Free fall: N = 0, a = −g.|L’asse positivo punta verso l’alto. Con appoggio N = F e a = 0. In caduta libera N = 0 e a = −g.|Tomamos como positivo el sentido hacia arriba. Con apoyo N = F y a = 0. En caída libre N = 0 y a = −g.
 Reduce transverse speed. Observe precession or infall; compare t and τ.|Riduci la velocità trasversale. Osserva precessione o caduta; confronta t e τ.|Reduce la velocidad transversal. Observa precesión o caída; compara t y τ.
 The metric angle uses finite outer endpoints; strongly bent rays can wind around, while the angle is reported within −180…180°.|L’angolo usa estremi esterni finiti; i raggi molto deviati possono compiere giri, mentre l’angolo è riportato tra −180 e 180°.|El ángulo usa extremos exteriores finitos; los rayos muy desviados pueden dar vueltas, pero el ángulo se presenta entre −180 y 180°.
 Select 100, 200 and 500 km. For planets and the Sun, height starts at the surface; for black holes, at the horizon. Compare rates and one-day deficits.|Scegli 100, 200 e 500 km. Per pianeti e Sole l’altezza parte dalla superficie; per i buchi neri dall’orizzonte. Confronta ritmi e ritardi in un giorno.|Elige 100, 200 y 500 km. Para planetas y el Sol la altura parte de la superficie; para agujeros negros del horizonte. Compara ritmos y déficits de un día.
@@ -118,6 +118,10 @@ Coordinate rest|Riposo coordinato|Reposo coordenado
 Same initial speed on eight planets|Stessa velocità iniziale su otto pianeti|Misma velocidad inicial en ocho planetas
 Height|Altezza|Altura
 Speed|Velocità|Velocidad
+Observer|Osservatore|Observador
+Static|Statico|Estático
+Orbiting|In orbita|En órbita
+Ray progress|Avanzamento del raggio|Avance del rayo
 Time|Tempo|Tiempo
 Mass|Massa|Masa
 Force|Forza|Fuerza

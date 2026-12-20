@@ -1,5 +1,5 @@
 import {drawPlanetIllustration} from './planet-illustrations.js?v=1';
-import {translate} from './locales.js?v=editorial1';
+import {translate} from './locales.js?v=explanations2';
 import {norm,scale,unit,add,rotateOrbit,earth,planets,jump,flamm,rg,C,sampleRay} from './physics.js?v=fullaudit2';
 // Tangential launch at unit separation. For a bound Newtonian
 // orbit r_max = a(1+e). Near escape, bound the frame by the

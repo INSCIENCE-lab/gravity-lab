@@ -2,7 +2,7 @@ import {surfaceViewTheory} from './surface-scene.js?v=palette2';
 import {blackHoleTheory,lensScaleTheory} from './black-hole-guide.js?v=uk-copy1';
 import {warpTheory} from './warp-theory.js?v=uk-copy1';
 import {cubeTheory} from './cube-theory.js?v=editorial1';
-import extra from './theory-extra.js?v=editorial1';
+import extra from './theory-extra.js?v=explanations2';
 import {geometryTheory} from './geometry-theory.js?v=uk-copy1';
 const eq=s=>`<div class="eq">${s}</div>`;
 export const foundations={uk:`<h3>Що саме означає «3 + 1 виміри»?</h3><p>Подія задається чотирма координатами (ct, x, y, z). Сцена показує просторовий стан у вибраний момент, а керування часом дозволяє простежити послідовність подій. Світова лінія — траєкторія тіла у просторі-часі; вкладка показує лише її проєкцію x–ct. Масштаби осей незалежні. Обертання камери змінює ракурс, а не фізичний стан.</p><h3>Геометрія замість ньютонівської сили</h3><p>У загальній теорії відносності метрика g<sub>μν</sub> задає інтервали, власний час і геодезичні. Прийнято сигнатуру (−,+,+,+), координату x⁰ = ct і Λ = 0. Індекси μ,ν пробігають 0,1,2,3; за повторюваними індексами підсумовуємо.</p>${eq('ds² = g<sub>μν</sub> dx<sup>μ</sup> dx<sup>ν</sup>, &nbsp; c²dτ² = −ds² для масивного тіла; &nbsp; ds² = 0 для світла.')}${eq('G<sub>μν</sub> = R<sub>μν</sub> − ½Rg<sub>μν</sub> = (8πG/c⁴)T<sub>μν</sub>')}
