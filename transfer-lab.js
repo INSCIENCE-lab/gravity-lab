@@ -292,7 +292,7 @@ export function mountTransfer(host, {language, onRecord, onJournal}) {
     <h3>${t('sources')}</h3>
     <ul>
      <li><a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/">NASA · Hohmann transfer</a></li>
-     <li><a href="https://spsweb.fltops.jpl.nasa.gov/portaldataops/mpg/MPG_Docs/MPG%20Book/Release/Chapter7-OrbitalMechanics.pdf">JPL · Orbital mechanics</a></li>
+     <li><a href="https://www.jpl.nasa.gov/edu/resources/lesson-plan/lets-go-to-mars-calculating-launch-windows/">NASA/JPL · Calculating Launch Windows</a></li>
      <li><a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL · Planetary orbital elements</a></li>
      <li><a href="https://science.nasa.gov/learn/basics-of-space-flight/primer/">NASA · Gravity assists and Galileo</a></li>
      <li><a href="https://science.nasa.gov/mission/new-horizons/">NASA · New Horizons (Jupiter → Pluto)</a></li>

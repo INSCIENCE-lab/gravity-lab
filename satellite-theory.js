@@ -62,6 +62,6 @@ export function satelliteTheory(lang){
  }).join('')}<h4>${sources}</h4><ul>
  <li><a href="https://ntrs.nasa.gov/api/citations/20070022273/downloads/20070022273.pdf" target="_blank" rel="noopener">NASA-HDBK-1001, Table A-6-3 · U.S. Standard Atmosphere 1976</a></li>
  <li><a href="https://www.spaceweather.gov/impacts/satellite-drag" target="_blank" rel="noopener">NOAA Space Weather Prediction Center · Satellite Drag</a></li>
- <li><a href="https://spsweb.fltops.jpl.nasa.gov/portaldataops/mpg/MPG_Docs/MPG%20Book/Release/Chapter7-OrbitalMechanics.pdf" target="_blank" rel="noopener">NASA/JPL · Orbital Mechanics</a></li>
+ <li><a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" target="_blank" rel="noopener">NASA · Basics of Space Flight, Ch. 3 · Gravity & Mechanics</a></li>
  <li><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/" target="_blank" rel="noopener">Earth texture · NASA Earth Observatory, Blue Marble Next Generation / Reto Stöckli</a></li></ul></section>`;
 }

@@ -1,6 +1,6 @@
 import {atmosphericDensity,circularSpeed,initialOptions,orbitFrame,orbitalReadout,referenceEllipse,simulateSatellite} from './satellite-physics.js?v=editorial1';
 import {createOrbitView,defaultCamera} from './satellite-view.js?v=frame3';
-import {densityText,satelliteTheory} from './satellite-theory.js?v=vectors1';
+import {densityText,satelliteTheory} from './satellite-theory.js?v=links1';
 
 const words={
  uk:['Налаштуй дослід','Висота на старті, км','Дотична швидкість, км/с','Маса, кг','Площа перерізу, м²','Нахил орбіти i, °','Довгота висхідного вузла Ω, °',
