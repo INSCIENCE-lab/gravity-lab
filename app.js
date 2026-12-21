@@ -1,4 +1,4 @@
-import {mountCosmic,explainLens,cosmicLabel} from './cosmic-lab.js?v=1';
+import {mountCosmic,explainLens,cosmicLabel} from './cosmic-lab.js?v=paths2';
 import {words as cosmicWords} from './cosmic-text.js?v=1';
 let cosmicController=null;
 import {mountExperimentPreviews} from './experiment-previews.js?v=lenses1';
