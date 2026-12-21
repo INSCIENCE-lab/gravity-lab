@@ -102,6 +102,11 @@ export function createOrbitView(canvas,refresh){
    c.fillStyle='#e0eb54';c.fill();c.strokeStyle='#080e1c';c.lineWidth=1.4;c.stroke();
   };
   const spin=[[0,0,-radius*1.22],[0,0,radius*1.22]];
+  const endpoint=project(track.at(-1));
+  const mark=()=>{
+    c.save();c.strokeStyle='#ffd39a';c.lineWidth=2.5;
+    c.strokeRect(endpoint[0]-6,endpoint[1]-6,12,12);c.restore();
+  };
   const drawHalf=front=>{
    path(equator,front,'#8ab6db',1,[5,4]);
    path(spin,front,'#79a3bd',1);
@@ -109,7 +114,7 @@ export function createOrbitView(canvas,refresh){
    path(track,front,'#93b2ceaa',1.45);
    path(visited,front,'#dee945',2.4);
   };
-  drawHalf(false);
+  drawHalf(false);if(endpoint[2]<0)mark();
   if(projected[2]<0)dotProbe();
   paintGlobe(basis,camera);
   if(texture)c.drawImage(globe,earthX-r,earthY-r,2*r,2*r);
@@ -124,7 +129,7 @@ export function createOrbitView(canvas,refresh){
   path(equator,true,'#c5daec',1,[5,4]);
   path(ellipse,true,'#72849d',1,[3,4]);
   path(track,true,'#93b2ceaa',1.45);path(visited,true,'#dee945',2.4);
-  if(projected[2]>=0)dotProbe();
+  if(endpoint[2]>=0)mark();if(projected[2]>=0)dotProbe();
   const pos=project(spin[1]);c.fillStyle='#b2cde3';const font=Math.max(15,Math.min(31,13*W/width));
   c.font=font+'px system-ui,sans-serif';
   if(pos[1]>2.5*font&&pos[0]>0&&pos[0]<W)c.fillText(axis,Math.min(pos[0]+7,W-c.measureText(axis).width-10),pos[1]-4);

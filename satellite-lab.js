@@ -1,5 +1,5 @@
 import {atmosphericDensity,circularSpeed,initialOptions,orbitFrame,orbitalReadout,referenceEllipse,simulateSatellite} from './satellite-physics.js?v=editorial1';
-import {createOrbitView,defaultCamera} from './satellite-view.js?v=frame3';
+import {createOrbitView,defaultCamera} from './satellite-view.js?v=labreview1';
 import {densityText,satelliteTheory} from './satellite-theory.js?v=links1';
 
 const words={

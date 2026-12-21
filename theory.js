@@ -1,4 +1,4 @@
-import {surfaceViewTheory} from './surface-scene.js?v=palette2';
+import {surfaceViewTheory} from './surface-scene.js?v=labreview1';
 import {blackHoleTheory,lensScaleTheory} from './black-hole-guide.js?v=uk-copy1';
 import {warpTheory} from './warp-theory.js?v=vectors1';
 import {cubeTheory} from './cube-theory.js?v=vectors1';

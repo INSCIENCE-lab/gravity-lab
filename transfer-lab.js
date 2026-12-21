@@ -136,10 +136,22 @@ export function mountTransfer(host, {language, onRecord, onJournal}) {
    path(ctx,[[state.fraction===0?ex:x(ship.x),state.fraction===0?ey:y(ship.y)],[tx,ty]],'#a7b0c1');
    ctx.setLineDash([]);
   }
+  // The planet at launch and at the end of this flight, even on a miss.
+  const arrival=state.phase+circularRate(radius)*model.duration;
+  const mark=(a,key)=>{
+    const mx=x(radius*Math.cos(a)),my=y(radius*Math.sin(a)),u=mx,v=my+(my<height-35?24:-24);
+    path(ctx,[[mx,my],[u,v]],'#f9a975aa',1);
+    ctx.save();ctx.fillStyle='#121c2a';circle(ctx,u,v,8,'#121c2a',true);
+    circle(ctx,u,v,8,'#f9a975');ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';
+    ctx.textAlign='center';ctx.fillText(key,u,v+4);ctx.restore();
+  };
   dot(ctx,x(0),y(0),5,'#ffce69',t('sun'),width);
   dot(ctx,ex,ey,4,EARTH,t('earth'),width);
   dot(ctx,tx,ty,5,TARGET,targetName(state.target),width);
   dot(ctx,x(ship.x),y(ship.y),3.2,ROUTE,'',width);
+  mark(state.phase,'1');mark(arrival,'2');
+  // Leave the moving planet and ship visible when they coincide with a marker.
+  circle(ctx,tx,ty,11,TARGET);circle(ctx,x(ship.x),y(ship.y),3.2,ROUTE,true);
  }
  function arrow(ctx,origin,vector,k,color) {
   const end=[origin[0]+vector[0]*k,origin[1]-vector[1]*k];
@@ -191,7 +203,7 @@ export function mountTransfer(host, {language, onRecord, onJournal}) {
  function refresh(resetTime = true) {
   if (resetTime) {pause();state.fraction=0;}
   field('phase',state.phase/RAD,format(state.phase/RAD,1)+'°');
-  field('speed',state.speed*earthSpeed,format(state.speed*earthSpeed,3)+' '+t('kms'));
+  field('speed',state.speed*earthSpeed,format(state.speed*earthSpeed,3)+' '+t('kms')+' · '+['відносно Сонця','relative to Sun','rispetto al Sole','respecto al Sol'][languageIndex]);
   field('zoom',state.zoom,format(state.zoom,1)+'×');
   field('mass',state.mass,format(state.mass,0)+' '+t('kg'));
   el('aim').disabled=isDirect()||!model.reaches;
@@ -203,12 +215,12 @@ export function mountTransfer(host, {language, onRecord, onJournal}) {
   const cost=departureCost(model.vx,model.vy);
   el('metrics').innerHTML =
    reading('launchDistance',format(initialDistance(),3)+' '+t('au'))+
-   reading('parkingBurn',format(cost.burn,3)+' '+t('kms'))+
+   reading('parkingBurn',format(cost.burn,3)+' '+t('kms')+' · Δv')+
    reading('specificWork',format(cost.energy,2)+' '+t('mjkg'))+
    reading('totalWork',format(cost.energy*state.mass/1000,2)+' '+t('gj'))+
    reading('flight',timeLabel(model.duration))+
    reading('separation',format(model.miss,3)+' '+t('au'))+
-   (hit()?reading('arrival',format(model.relativeSpeed,3)+' '+t('kms')):'');
+   (hit()?reading('arrival',format(model.relativeSpeed,3)+' '+t('kms')+' · '+targetName(state.target)):'');
   el('comparison-body').innerHTML=presets.map(mode=>{
    const {result}=scenario(mode);
    const rowCost=departureCost(result.vx,result.vy);

@@ -102,7 +102,7 @@ export function mountCosmic(host,lang,record){
   host.innerHTML=`<section class="cx-panel">
   <div class="cx-switch" role="group" aria-label="${t.kind}"><button data-kind="bh">${t.bh}</button><button data-kind="halo">${t.halo}</button></div>
   <p class="cx-hint"></p>
-  <div class="rv-grid">${sceneHTML(lang)}<div class="rv-group">${pair(t,true)}</div></div>
+  <p class="cx-small" data-brand-managed>${({uk:'Знайди яскравий вузлик галактики ліворуч. Скільки разів він з’являється праворуч? Запусти рух світла. Промені з однієї точки можуть дійти до спостерігача різними шляхами. У 3D вигин збільшено, різницю часу приходу не показано.',en:'Find a bright knot on the left. How many copies appear on the right? Start the light animation. Rays from one spot can take different paths to the observer. The 3D view exaggerates bending and omits arrival-time delays.',it:'Trova un nodo luminoso a sinistra. Quante volte compare a destra? Avvia la luce. I raggi dallo stesso punto possono raggiungerci per vie diverse. In 3D la deviazione è amplificata e i ritardi non sono mostrati.',es:'Busca un nudo brillante a la izquierda. ¿Cuántas veces aparece a la derecha? Anima la luz. Los rayos de un punto pueden llegar por distintos caminos. La vista 3D exagera la desviación y omite los retardos.'})[lang]}</p><div class="rv-grid">${sceneHTML(lang)}<div class="rv-group"><strong id="cxScaleKey" data-brand-managed></strong>${pair(t,true)}</div></div>
   <p class="cx-small rv-text" id="rvExplanation"></p>
   <div class="rv-help">${v.rotate} ${v.note}</div>
   <div class="cx-actions"><button data-act="align">${t.align}</button><button data-act="run">${v.align}</button><button data-act="compare">${v.compare}</button>
@@ -137,6 +137,7 @@ export function mountCosmic(host,lang,record){
    hint.dataset.kind=p.kind;
    hint.innerHTML=notation(halo?t.halohint:t.bhhint).replace('M₂₀₀c','M<sub>200c</sub>')+' '+(halo?cite(4,6):cite(2,7));
   }
+  $('#cxScaleKey').textContent=(Math.abs(frame.left-frame.right)<1e-8?{uk:'Однаковий кутовий масштаб',en:'Same angular scale',it:'Stessa scala angolare',es:'Misma escala angular'}:{uk:'Різні кутові масштаби',en:'Different angular scales',it:'Scale angolari diverse',es:'Escalas angulares distintas'})[lang];
   $('#cxMove span').textContent=p.same?t.matched:t.fit;
   for(const el of host.querySelectorAll('[data-control]')){
    const k=el.dataset.control;

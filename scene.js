@@ -1,5 +1,5 @@
 import {drawPlanetIllustration} from './planet-illustrations.js?v=1';
-import {translate} from './locales.js?v=vectors1';
+import {translate,getLanguage} from './locales.js?v=labreview1';
 import {norm,scale,unit,add,rotateOrbit,earth,planets,jump,flamm,rg,C,sampleRay} from './physics.js?v=fullaudit2';
 // Tangential launch at unit separation. For a bound Newtonian
 // orbit r_max = a(1+e). Near escape, bound the frame by the
@@ -24,6 +24,9 @@ export class Scene {
  text(text,x,y,color='#839ab3',size=10,align='left'){const c=this.ctx;c.fillStyle=color;c.font=`${Math.max(size,this.W>=640?16:14)}px NAMU, sans-serif`;c.textAlign=align;const label=translate(text), width=c.measureText(label).width;
  const offset=align==='center'?width/2:align==='right'?width:0;
  if(x>=0&&x<=this.W)x=Math.max(4+offset,Math.min(x,this.W-width+offset-4));
+ if(this.canvas.dataset.view==='cube'&&y>63&&y<this.H-119){
+  c.save();c.fillStyle='#080e1ced';c.fillRect(x-offset-3,y-15,width+6,20);c.restore();
+ }
  c.fillText(label,x,y,this.W-8);}
  label(text,p,color='#839ab3',dy=-15){const q=this.project(p);this.text(text,q[0]+10,q[1]+dy,color,10);}
  line(a,b,color='#334763',width=1,dashed=false){const c=this.ctx,A=this.project(a),B=this.project(b);c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dashed?[3,5]:[]);c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.stroke();c.setLineDash([]);}
@@ -32,7 +35,10 @@ export class Scene {
  sphere(p,r,color,glow=false){const q=this.project(p),c=this.ctx;if(glow){const g=c.createRadialGradient(q[0],q[1],r*.6,q[0],q[1],r*2.5);g.addColorStop(0,color+'55');g.addColorStop(1,color+'00');c.fillStyle=g;c.beginPath();c.arc(q[0],q[1],r*2.5,0,Math.PI*2);c.fill();}const g=c.createRadialGradient(q[0]-r*.32,q[1]-r*.36,r*.05,q[0]+r*.1,q[1]+r*.1,r*1.2);g.addColorStop(0,color);g.addColorStop(.6,color);g.addColorStop(1,'#090d18');c.fillStyle=g;c.beginPath();c.arc(q[0],q[1],r,0,Math.PI*2);c.fill();}
  blackHole(position,radius){const [x,y]=this.project(position),c=this.ctx;c.save();c.beginPath();c.arc(x,y,radius*this.S,0,Math.PI*2);c.fillStyle='#000';c.fill();c.strokeStyle='#74869a';c.lineWidth=1;c.stroke();c.restore();}
  grid(extent=1.5,z=0){for(let a=-extent;a<=extent+.001;a+=extent/4){this.line([a,-extent,z],[a,extent,z],'#21334b66');this.line([-extent,a,z],[extent,a,z],'#21334b66');}this.arrow([0,0,0],[extent,0,0],'#765a59');this.arrow([0,0,0],[0,extent,0],'#697137');this.arrow([0,0,0],[0,0,extent*.7],'#4d6589');this.label('x',[extent,0,0],'#af8281',4);this.label('y',[0,extent,0],'#909A58',4);this.label('z',[0,0,extent*.7],'#7799c6',2);}
- barycenter(p=[0,0,0],text='CM'){const q=this.project(p),c=this.ctx;c.strokeStyle='#f0db9d';c.lineWidth=1.2;c.beginPath();c.arc(q[0],q[1],4,0,Math.PI*2);c.moveTo(q[0]-8,q[1]);c.lineTo(q[0]+8,q[1]);c.moveTo(q[0],q[1]-8);c.lineTo(q[0],q[1]+8);c.stroke();this.text(text,q[0]+10,q[1]+15,'#d9c990',9);}
+ barycenter(p=[0,0,0],text='CM'){const q=this.project(p),c=this.ctx;c.strokeStyle='#f0db9d';c.lineWidth=1.2;c.beginPath();c.arc(q[0],q[1],4,0,Math.PI*2);c.moveTo(q[0]-8,q[1]);c.lineTo(q[0]+8,q[1]);c.moveTo(q[0],q[1]-8);c.lineTo(q[0],q[1]+8);c.stroke();if(this.W<580){
+   c.beginPath();c.moveTo(q[0],q[1]+8);c.lineTo(this.W/2,this.H-44);c.stroke();
+   this.text(text,this.W/2,this.H-24,'#d9c990',10,'center');
+ }else this.text(text,q[0]+10,q[1]+25,'#d9c990',9);}
  surfaceObject(type,[x,y]){const c=this.ctx;c.save();c.translate(x,y);c.strokeStyle='#BDC71E';c.fillStyle='#BDC71E';c.lineWidth=2;c.lineJoin='round';
  if(type==='person'){c.beginPath();c.arc(0,-23,4,0,Math.PI*2);c.fill();c.beginPath();c.moveTo(0,-19);c.lineTo(0,-7);c.lineTo(-6,0);c.moveTo(0,-7);c.lineTo(6,0);c.moveTo(-8,-12);c.lineTo(0,-16);c.lineTo(8,-12);c.stroke();}
  else if(type==='car'){c.beginPath();c.moveTo(-17,-5);c.lineTo(-17,-13);c.lineTo(-9,-14);c.lineTo(-5,-21);c.lineTo(8,-21);c.lineTo(13,-14);c.lineTo(19,-12);c.lineTo(19,-5);c.closePath();c.stroke();for(const a of [-10,12]){c.beginPath();c.arc(a,-4,4,0,Math.PI*2);c.fill();}}
@@ -40,13 +46,49 @@ export class Scene {
  else{c.strokeRect(-13,-17,24,17);c.beginPath();c.moveTo(-13,-17);c.lineTo(-5,-23);c.lineTo(19,-23);c.lineTo(19,-6);c.lineTo(11,0);c.moveTo(11,-17);c.lineTo(19,-23);c.stroke();}c.restore();}
  drawBinary(model,lang){const s=model.snapshot(),extent=this.frameFor(model,binaryFrame(model,s.positions));this.clear(extent);this.grid(extent*.9);if(model.pn){const pts=s.positions,eps=model.eps;for(let x=-1.4;x<1.5;x+=.16)for(let y=-1.4;y<1.5;y+=.16){const world=rotateOrbit([x,y,0],model.p.inc),r1=norm(world.map((v,i)=>v-pts[0][i])),r2=norm(world.map((v,i)=>v-pts[1][i]));if(Math.min(r1,r2)<.1)continue;const pot=eps*(model.p.m1/(model.p.m1+model.p.m2)/r1+model.p.m2/(model.p.m1+model.p.m2)/r2),q=this.project(world);this.ctx.fillStyle=`rgba(128,202,202,${Math.min(.4,pot*8)})`;this.ctx.fillRect(q[0]-1,q[1]-1,2,2);}}
  const colors=['#BDC71E','#b3a1e0'];for(let i=0;i<2;i++){this.path(model.history.map(h=>h.positions[i]),colors[i]+'b0',1.6);if(model.pn)this.path(model.history.map(h=>h.reference[i]),'#64718a55',1);}
- const order=[0,1].sort((i,j)=>this.project(s.positions[i])[2]-this.project(s.positions[j])[2]);for(const i of order){const a=s.positions[i],b=s.positions[1-i],m=i?model.p.m2:model.p.m1;this.sphere(a,Math.max(6,Math.min(22,8*Math.cbrt(m))),colors[i],true);const target=add(a,scale(unit(b.map((v,j)=>v-a[j])),extent*.28));if(!model.pn)this.arrow(a,target,'#eead77');else if(i===0){const acc=rotateOrbit(model.derivative(model.y).slice(3),model.p.inc,model.p.node);this.arrow(a,add(a,scale(unit(acc),extent*.28)),'#83c8c9');this.label('a_rel',target,'#83c8c9',-5);}this.label(`m${i+1} = ${m} M☉`,a,colors[i],-18);}
+ const order=[0,1].sort((i,j)=>this.project(s.positions[i])[2]-this.project(s.positions[j])[2]);for(const i of order){const a=s.positions[i],b=s.positions[1-i],m=i?model.p.m2:model.p.m1;this.sphere(a,Math.max(6,Math.min(22,8*Math.cbrt(m))),colors[i],true);const target=add(a,scale(unit(b.map((v,j)=>v-a[j])),extent*.28));if(!model.pn)this.arrow(a,target,'#eead77');else if(i===0){const acc=rotateOrbit(model.derivative(model.y).slice(3),model.p.inc,model.p.node);this.arrow(a,add(a,scale(unit(acc),extent*.28)),'#83c8c9');this.text('aᵣₑₗ',12,this.H-62,'#83c8c9',11);}const label=`m${i+1} = ${m} M☉`;
+ if(this.W<580){
+   const q=this.project(a),x=this.W*(i?.74:.26),y=27;
+   const c=this.ctx;c.strokeStyle=colors[i];c.lineWidth=1;c.beginPath();c.moveTo(x,y+7);c.lineTo(q[0],q[1]-9);c.stroke();
+   this.text(label,x,y,colors[i],11,'center');
+ }else this.label(label,a,colors[i],-20);}
+ if(model.pn){
+   // Mark actual local minima of the relative separation in the integration history.
+   const hist=model.history,sep=h=>norm(h.positions[0].map((v,i)=>v-h.positions[1][i]));
+   let found=0;
+   for(let j=hist.length-2;j>0&&found<2;j--){
+     const d=sep(hist[j]);
+     if(d<sep(hist[j-1])&&d<=sep(hist[j+1])){
+       const point=hist[j].positions[0];this.line([0,0,0],point,'#f6d886',1,true);
+       this.sphere(point,4,'#f6d886',true);found++;
+     }
+   }
+ }
  this.barycenter([0,0,0],model.pn?'CM (1PN)':lang==='uk'?'Центр мас':'Barycentre');if(model.pn)this.text(lang==='uk'?'Сіра орбіта: ньютонівська контрольна модель':'Grey orbit: Newtonian reference',18,this.H-40,'#657d99',9);
  }
  drawSchwarz(model,embedding,lang){const r=model.y[0],extent=this.frameFor(model,Math.max(18,r*1.15));this.clear(extent);if(embedding){const max=extent;for(let R=2.1;R<max;R+=1){const points=Array.from({length:91},(_,j)=>{const a=j/90*Math.PI*2;return[R*Math.cos(a),R*Math.sin(a),-flamm(R)]});this.path(points,'#3e787b55',.7);}for(let a=0;a<Math.PI*2;a+=Math.PI/12){const points=[];for(let R=2.05;R<=max;R+=.4)points.push([R*Math.cos(a),R*Math.sin(a),-flamm(R)]);this.path(points,'#5c7b8255',.7);}const path=model.history.map(h=>{const R=norm(h.position),phi=h.phi;return[R*Math.cos(phi),R*Math.sin(phi),-flamm(R)]});this.path(path,'#BDC71E',1.4);this.sphere(path.at(-1),5,'#BDC71E',true);this.label('r = 2r_g',[2,0,0],'#c3a98c');}
- else {this.grid(extent*.85);for(const [R,col,label] of [[3,'#d5a88c55',lang==='uk'?'Фотонна сфера: 3r_g':'Photon sphere: 3r_g'],[6,'#5b9f9c88','ISCO: 6r_g']]){const pts=Array.from({length:101},(_,j)=>[R*Math.cos(j/100*Math.PI*2),R*Math.sin(j/100*Math.PI*2),0]);this.path(pts,col,1);this.label(label,[R,0,0],col.slice(0,7),-6);}this.path(model.history.map(h=>h.position),'#BDC71E',1.5);this.blackHole([0,0,0],2);this.sphere(model.position(),5,'#BDC71E',true);this.label(lang==='uk'?'Пробне тіло':'Test body',model.position(),'#BDC71E',-12);this.label(lang==='uk'?'Горизонт 2r_g':'Horizon 2r_g',[0,0,2],'#baae9a',-5);}
+ else {this.grid(extent*.85);for(const [R,col,label] of [[3,'#d5a88c55',lang==='uk'?'Фотонна сфера: 3r_g':'Photon sphere: 3r_g'],[6,'#5b9f9c88','ISCO: 6r_g']]){const pts=Array.from({length:101},(_,j)=>[R*Math.cos(j/100*Math.PI*2),R*Math.sin(j/100*Math.PI*2),0]);this.path(pts,col,1);const photo={uk:'Фотонна сфера',en:'Photon sphere',it:'Sfera fotonica',es:'Esfera de fotones'}[getLanguage()];
+ this.text((R===3?photo:'ISCO')+' · '+R+' r_g',12,R===3?this.H-30:this.H-10,col.slice(0,7),11);}this.path(model.history.map(h=>h.position),'#BDC71E',1.5);
+ const start=this.project([model.p.r0,0,0]),c=this.ctx;
+ c.beginPath();c.arc(start[0],start[1],9,0,2*Math.PI);c.strokeStyle='#ffd98a';c.lineWidth=2;c.stroke();this.blackHole([0,0,0],2);this.sphere(model.position(),5,'#BDC71E',true);const body={uk:'Пробне тіло',en:'Test body',it:'Corpo di prova',es:'Cuerpo de prueba'}[getLanguage()];
+ const horizon={uk:'Горизонт',en:'Horizon',it:'Orizzonte',es:'Horizonte'}[getLanguage()];
+ const q=this.project(model.position());
+ c.beginPath();c.moveTo(this.W-52,29);c.lineTo(q[0],q[1]-6);c.strokeStyle='#BDC71E88';c.lineWidth=1;c.stroke();
+ this.text(body,this.W-12,22,'#BDC71E',11,'right');
+ this.text(horizon+' · 2 r_g',12,this.H-50,'#baae9a',11);}
  }
- drawLens(ray,others,fraction,lang){this.clear(26);this.grid(25);for(const r of others)this.path(r.path.filter(p=>norm(p)<60),'#3c788b66',1);this.path(ray.path.filter(p=>norm(p)<60),'#dfc685',2);this.blackHole([0,0,0],2);const pt=sampleRay(ray,fraction).position;if(norm(pt)<80)this.sphere(pt,4,'#f7e4ac',true);const pts=Array.from({length:101},(_,j)=>[3*Math.cos(j/100*2*Math.PI),3*Math.sin(j/100*2*Math.PI),0]);this.path(pts,'#b6847e77',1);this.text(lang==='uk'?'Нульові геодезичні · вакуум · r у r_g':'Null geodesics · vacuum · r in r_g',18,this.H-40,'#778fa6',9);}
+ drawLens(ray,others,fraction,lang){this.clear(26);this.grid(25);
+ const b=ray.impact_rg;
+ // Incoming asymptote, impact parameter and actual path to the smallest sampled radius.
+ this.line([-24,b,0],[10,b,0],'#91bccb',1,true);
+ this.arrow([-17,b,0],[-10,b,0],'#9de9ff');
+ this.line([0,0,0],[0,b,0],'#9de9ff',2,true);
+ this.label('b',[0,b,0],'#9de9ff',-8);
+ if(ray.status==='escaped'){
+   const near=ray.path.reduce((a,v)=>norm(v)<norm(a)?v:a);
+   this.line([0,0,0],near,'#ff9f86',2,true);
+   this.label('rₘᵢₙ',near,'#ffc5a1',19);
+ }for(const r of others)this.path(r.path.filter(p=>norm(p)<60),'#3c788b66',1);this.path(ray.path.filter(p=>norm(p)<60),'#dfc685',2);this.blackHole([0,0,0],2);const pt=sampleRay(ray,fraction).position;if(norm(pt)<80)this.sphere(pt,4,'#f7e4ac',true);const pts=Array.from({length:101},(_,j)=>[3*Math.cos(j/100*2*Math.PI),3*Math.sin(j/100*2*Math.PI),0]);this.path(pts,'#b6847e77',1);this.text(lang==='uk'?'Нульові геодезичні · вакуум · r у r_g':'Null geodesics · vacuum · r in r_g',18,this.H-40,'#778fa6',9);}
  drawJump(p,t,lang){
   this.clear(2);
   const c=this.ctx;
